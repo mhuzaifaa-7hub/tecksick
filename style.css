@@ -1,0 +1,91 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+/* Custom glowing pointers */
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 2l20 11-9 2-4 9z' fill='%2300d4ff' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 3 2, auto;
+  font-family: "Rajdhani", "Segoe UI", sans-serif; font-size: 1.1rem; line-height: 1.5; color: #e6f7ff;
+  background-color: #05080f;
+  background-image: linear-gradient(rgba(0,212,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+a, button, select {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff3d71' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2300d4ff'/%3E%3Cpath d='M16 1v8M16 23v8M1 16h8M23 16h8' stroke='%2300d4ff' stroke-width='2'/%3E%3C/svg%3E") 16 16, pointer;
+}
+h1, h2, h3, .logo { font-family: "Orbitron", "Segoe UI", sans-serif; letter-spacing: 1px; }
+svg { flex-shrink: 0; }
+
+header {
+  position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: space-between; align-items: center; padding: 14px 5%;
+  background: rgba(8,13,24,.94); border-bottom: 1px solid #0f4a63;
+}
+.logo { font-size: 1.5rem; font-weight: 800; color: #fff; text-decoration: none; }
+.logo span { color: #00d4ff; text-shadow: 0 0 14px #00d4ff; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav a {
+  display: flex; align-items: center; gap: 7px; padding: 7px 14px; color: #c5e9f5; text-decoration: none;
+  font-weight: 700; text-transform: uppercase; border: 1px solid transparent; border-radius: 8px; transition: .25s;
+}
+header svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: .25s; }
+/* Glow on hover */
+nav a:hover, nav a:focus-visible { color: #fff; border-color: #00d4ff; box-shadow: 0 0 14px #00d4ff, inset 0 0 10px rgba(0,212,255,.4); text-shadow: 0 0 8px #00d4ff; }
+nav a:hover svg, #cartButton:hover svg { filter: drop-shadow(0 0 5px #00d4ff); transform: scale(1.2); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 8px; padding: 11px 24px;
+  background: linear-gradient(90deg, #00d4ff, #8a5cff); color: #03101a; font: 700 1rem "Rajdhani", "Segoe UI", sans-serif;
+  text-transform: uppercase; text-decoration: none; transition: .25s;
+}
+.btn:hover { box-shadow: 0 0 20px #00d4ff; transform: translateY(-2px); }
+.btn.small { padding: 7px 14px; }
+
+.hero { position: relative; min-height: 560px; display: flex; align-items: flex-end; justify-content: center; text-align: center; overflow: hidden; }
+.eye { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .9; }
+.hero-text { position: relative; width: 100%; padding: 90px 5% 36px; background: linear-gradient(transparent, #05080f 75%); }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.8rem); text-transform: uppercase; text-shadow: 0 0 18px #00d4ff; }
+.hero p { margin: 8px 0 20px; color: #b7d7e6; }
+.spin { transform-origin: 400px 220px; animation: spin 18s linear infinite; }
+.spin.reverse { animation-direction: reverse; animation-duration: 10s; }
+.pulse { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .spin, .pulse { animation: none; } }
+
+main, section#contact, .band { padding: 60px 5%; }
+.band { background: rgba(12,22,40,.9); text-align: center; }
+h2 {
+  text-align: center; margin-bottom: 24px; font-size: clamp(1.5rem, 4vw, 2.2rem); text-transform: uppercase;
+  color: #fff; text-shadow: 0 0 10px #00d4ff, 0 0 26px #8a5cff;
+}
+h2::after { content: ""; display: block; width: 120px; height: 3px; margin: 8px auto 0; background: linear-gradient(90deg, #00d4ff, #8a5cff); box-shadow: 0 0 12px #00d4ff; }
+.group { margin-top: 50px; }
+
+.toolbar, .categories { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+input, select, textarea { padding: 11px 14px; border-radius: 8px; border: 1px solid #0f4a63; background: #08101d; color: #e6f7ff; font: inherit; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: #00d4ff; box-shadow: 0 0 12px #00d4ff; }
+#search { width: min(380px, 100%); }
+.categories { margin-top: 20px; }
+.categories button { padding: 6px 18px; border-radius: 20px; border: 1px solid #0f4a63; background: #08101d; color: #c5e9f5; font: 700 1rem "Rajdhani", "Segoe UI", sans-serif; transition: .25s; }
+.categories button:hover, .categories button.active { background: #00d4ff; color: #03101a; box-shadow: 0 0 14px #00d4ff; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; gap: 24px; }
+.card { display: flex; flex-direction: column; background: linear-gradient(160deg, #0e1a2e, #080e1a); border: 1px solid #0f4a63; border-radius: 16px; padding: 18px; transition: .25s; }
+.card:hover { transform: translateY(-8px); border-color: #00d4ff; box-shadow: 0 0 26px rgba(0,212,255,.7); }
+.art { width: 100%; height: auto; border-radius: 12px; background: radial-gradient(circle, #15314a, #060b14); margin-bottom: 14px; transition: .25s; }
+.card:hover .art { filter: drop-shadow(0 0 8px #00d4ff); }
+.card h3 { font-size: 1.05rem; }
+.specs { list-style: none; margin: 10px 0; color: #9fc3d4; }
+.specs li::before { content: "▸ "; color: #00d4ff; }
+.price { margin-top: auto; font: 800 1.35rem "Orbitron", "Segoe UI", sans-serif; color: #5cf2a5; }
+.card .btn { margin-top: 12px; }
+
+#contactForm { max-width: 520px; margin: 0 auto; display: grid; gap: 12px; }
+footer { text-align: center; padding: 24px 5%; color: #86a7b8; border-top: 1px solid #0f4a63; }
+
+#cart { position: fixed; top: 0; right: 0; z-index: 20; width: min(360px, 100%); height: 100%; padding: 20px; overflow-y: auto; background: #0a1322; border-left: 1px solid #00d4ff; transform: translateX(100%); visibility: hidden; transition: transform .3s, visibility .3s; }
+#cart.open { transform: translateX(0); visibility: visible; }
+.cart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cart-item { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #0f4a63; }
+.cart-item button { background: none; border: none; color: #ff7b93; }
+.total { margin: 20px 0; }

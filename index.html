@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Sick | PC Parts Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="#home" class="logo">TECH<span>SICK</span></a>
+    <nav>
+      <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg>Home</a>
+      <a href="#shop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Shop Parts</a>
+      <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>About</a>
+      <a href="#contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Contact</a>
+    </nav>
+    <button id="cartButton" class="btn small"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Cart (<span id="cartCount">0</span>)</span></button>
+  </header>
+
+  <section id="home" class="hero">
+    <!-- Cyborg eye background -->
+    <svg class="eye" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="iris">
+          <stop offset="0" stop-color="#001018"/><stop offset=".35" stop-color="#003e55"/>
+          <stop offset=".75" stop-color="#00d4ff"/><stop offset="1" stop-color="#06263a"/>
+        </radialGradient>
+        <clipPath id="lids"><path d="M110 220Q400 -20 690 220Q400 460 110 220Z"/></clipPath>
+      </defs>
+      <g fill="none" stroke="#1d5f7a" stroke-width="2">
+        <path d="M0 60H130L190 120M0 220H110M0 380H150L210 320M800 90H680L620 140M800 220H690M800 360H660L600 310"/>
+        <path d="M110 220Q400 -20 690 220Q400 460 110 220Z" stroke="#00d4ff" stroke-width="4"/>
+        <path d="M80 190Q400 -90 720 190" stroke="#8a5cff"/>
+      </g>
+      <g clip-path="url(#lids)">
+        <circle cx="400" cy="220" r="140" fill="url(#iris)"/>
+        <g class="spin" fill="none" stroke="#9beeff">
+          <circle cx="400" cy="220" r="122" stroke-width="10" stroke-dasharray="3 13"/>
+          <circle cx="400" cy="220" r="96" stroke-width="3" stroke-dasharray="90 30 20 30"/>
+        </g>
+        <g class="spin reverse" fill="none" stroke="#8a5cff">
+          <circle cx="400" cy="220" r="72" stroke-width="6" stroke-dasharray="40 18"/>
+        </g>
+        <circle cx="400" cy="220" r="42" fill="#01060a" stroke="#ff3d71" stroke-width="3"/>
+        <circle class="pulse" cx="400" cy="220" r="12" fill="#ff3d71"/>
+        <circle cx="440" cy="180" r="10" fill="#fff" opacity=".8"/>
+      </g>
+      <g fill="#00d4ff">
+        <circle cx="190" cy="120" r="5"/><circle cx="210" cy="320" r="5"/><circle cx="620" cy="140" r="5"/><circle cx="600" cy="310" r="5"/>
+      </g>
+    </svg>
+    <div class="hero-text">
+      <h1>Build With Vision</h1>
+      <p>Processors, graphics cards, memory, storage and more, priced for Pakistan.</p>
+      <a href="#shop" class="btn">Shop Parts</a>
+    </div>
+  </section>
+
+  <main id="shop">
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search parts..." aria-label="Search parts">
+      <select id="sort" aria-label="Sort products">
+        <option value="default">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+    <div id="categories" class="categories"></div>
+    <div id="products"></div>
+  </main>
+
+  <section id="about" class="band">
+    <h2>About Us</h2>
+    <p>Tech Sick is a PC parts store for gamers, students and builders. This is a student project, so no real orders are taken.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Your email" required>
+      <textarea rows="4" placeholder="Your message" required></textarea>
+      <button class="btn" type="submit">Send message</button>
+      <p id="formStatus" role="status"></p>
+    </form>
+  </section>
+
+  <footer>&copy; 2026 Tech Sick. Student project. Prices taken from Pakistani retailer listings on 16 December 2026 and can change. Pictures are illustrations.</footer>
+
+  <aside id="cart" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h3>Your Cart</h3>
+      <button id="closeCart" class="btn small">Close</button>
+    </div>
+    <div id="cartItems"></div>
+    <p class="total">Total: <strong id="cartTotal">Rs 0</strong></p>
+    <button id="checkout" class="btn">Checkout</button>
+    <p id="cartStatus" role="status"></p>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
